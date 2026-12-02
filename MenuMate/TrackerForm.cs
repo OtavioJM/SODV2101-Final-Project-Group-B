@@ -8,6 +8,7 @@ namespace MenuMate
         private readonly int orderNumber;
         private readonly DataManager dataManager = new DataManager();
         private bool isRunning = false;
+        private string prevStatus;
 
 
         public TrackerForm(int orderNumber)
@@ -42,7 +43,15 @@ namespace MenuMate
                         {
                             lblReceipt.Text = order.GetReceiptText();
                             lblOrderNum.Text = $"Order {orderNumber}";
-                            lblReadyIn.Text = $"Ready in about {order.GetMinutesLeft()} minutes";
+                            lblReadyIn.Visible = true;
+                            if (order.GetMinutesLeft() <= 0)
+                            {
+                                lblReadyIn.Text = $"Almost ready...";
+                            }
+                            else
+                            {
+                                lblReadyIn.Text = $"Ready in about {order.GetMinutesLeft()} minutes";
+                            }
                             lblLastUpdated.Text = $"Last updated {DateTime.Now.ToString("h:mm:ss tt")}";
                             if (order.Status == "Received")
                             {
@@ -61,27 +70,35 @@ namespace MenuMate
                                 trackerCirclePreparing.State = 1;
                                 trackerCircleReady.State = 0;
                                 trackerCirclePickedUp.State = 0;
+                                prevStatus = order.Status;
                             }
                             else if (order.Status == "Ready")
                             {
                                 trackerBar.Value = 75;
                                 lblStatus.Text = "Your order is ready, please pick it up.";
+                                lblReadyIn.Visible = false;
                                 trackerCircleReceived.State = 2;
                                 trackerCirclePreparing.State = 2;
                                 trackerCircleReady.State = 1;
                                 trackerCirclePickedUp.State = 0;
-                                new System.Media.SoundPlayer(Resources.ready).Play();
-                                timerTrack.Stop();
-                                DialogResult result = MessageBox.Show($"Your order, #{orderNumber}", "Your order's ready!", MessageBoxButtons.OK);
-                                if (result == DialogResult.OK)
+                                if (prevStatus != "Ready")
                                 {
-                                    timerTrack.Start();
+                                    new System.Media.SoundPlayer(Resources.ready).Play();
+                                    timerTrack.Stop();
+                                    DialogResult result = MessageBox.Show($"Your order, #{orderNumber}", "Your order's ready!", MessageBoxButtons.OK);
+                                    if (result == DialogResult.OK)
+                                    {
+                                        timerTrack.Start();
+                                    }
                                 }
+                                prevStatus = order.Status;
+                               
                             }
                             else
                             {
                                 trackerBar.Value = 100;
                                 lblStatus.Text = "Enjoy your meal!";
+                                lblReadyIn.Visible = false;
                                 trackerCircleReceived.State = 2;
                                 trackerCirclePreparing.State = 2;
                                 trackerCircleReady.State = 2;
@@ -90,12 +107,9 @@ namespace MenuMate
                             }
                             return;
                         }
-                        else
-                        {
-                            lblReadyIn.Text = "Order not found";
-                            return;
-                        }
                     }
+                    lblReadyIn.Text = "Order not found";
+                    return;
                 }
             }
             finally
