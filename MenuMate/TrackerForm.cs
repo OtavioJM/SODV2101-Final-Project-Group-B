@@ -9,7 +9,7 @@ namespace MenuMate
         private readonly DataManager dataManager = new DataManager();
         private bool isRunning = false;
         private string prevStatus;
-
+        private bool justLoaded = true;
 
         public TrackerForm(int orderNumber)
         {
@@ -81,7 +81,7 @@ namespace MenuMate
                                 trackerCirclePreparing.State = 2;
                                 trackerCircleReady.State = 1;
                                 trackerCirclePickedUp.State = 0;
-                                if (prevStatus != "Ready")
+                                if (prevStatus != "Ready" && justLoaded == false)
                                 {
                                     new System.Media.SoundPlayer(Resources.ready).Play();
                                     timerTrack.Stop();
@@ -90,6 +90,10 @@ namespace MenuMate
                                     {
                                         timerTrack.Start();
                                     }
+                                }
+                                if (justLoaded == true)
+                                {
+                                    justLoaded = false;
                                 }
                                 prevStatus = order.Status;
                                
