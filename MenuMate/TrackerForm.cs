@@ -61,6 +61,10 @@ namespace MenuMate
                                 trackerCirclePreparing.State = 0;
                                 trackerCircleReady.State = 0;
                                 trackerCirclePickedUp.State = 0;
+                                if (justLoaded == true)
+                                {
+                                    justLoaded = false;
+                                }
                             }
                             else if (order.Status == "Preparing")
                             {
@@ -71,6 +75,10 @@ namespace MenuMate
                                 trackerCircleReady.State = 0;
                                 trackerCirclePickedUp.State = 0;
                                 prevStatus = order.Status;
+                                if (justLoaded == true)
+                                {
+                                    justLoaded = false;
+                                }
                             }
                             else if (order.Status == "Ready")
                             {
@@ -82,6 +90,16 @@ namespace MenuMate
                                 trackerCircleReady.State = 1;
                                 trackerCirclePickedUp.State = 0;
                                 if (prevStatus != "Ready" && justLoaded == false)
+                                {
+                                    new System.Media.SoundPlayer(Resources.ready).Play();
+                                    timerTrack.Stop();
+                                    DialogResult result = MessageBox.Show($"Your order, #{orderNumber}", "Your order's ready!", MessageBoxButtons.OK);
+                                    if (result == DialogResult.OK)
+                                    {
+                                        timerTrack.Start();
+                                    }
+                                }
+                                else if (prevStatus != "Ready")
                                 {
                                     new System.Media.SoundPlayer(Resources.ready).Play();
                                     timerTrack.Stop();
