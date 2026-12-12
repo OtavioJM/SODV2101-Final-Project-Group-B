@@ -406,9 +406,9 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 246, 239);
             ClientSize = new Size(982, 603);
+            Controls.Add(flwPnlMenu);
             Controls.Add(pnlMyOrders);
             Controls.Add(pnlCategories);
-            Controls.Add(flwPnlMenu);
             Controls.Add(pnlYourOrder);
             Controls.Add(pnlHeader);
             MinimumSize = new Size(1000, 650);

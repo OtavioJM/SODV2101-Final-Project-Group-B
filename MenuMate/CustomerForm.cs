@@ -213,7 +213,7 @@ namespace MenuMate
                 {
                     var userOrders = dataManager.LoadOrders()
                     .Where(o => (o.CustomerName == currentUser.Username))
-                    .OrderBy(o => (o.Date))
+                    .OrderByDescending(o => (o.Date))
                     .ToList();
 
                     lstBoxOrders.DataSource = null;
@@ -291,8 +291,11 @@ namespace MenuMate
 
         private void lstBoxOrders_MouseDoubleClick(object sender, MouseEventArgs e)
         {
-            TrackerForm tracker = new TrackerForm((int)lstBoxOrders.SelectedValue);
-            tracker.Show();
+            if (lstBoxOrders.SelectedValue != null)
+            {
+                TrackerForm tracker = new TrackerForm((int)lstBoxOrders.SelectedValue);
+                tracker.Show();
+            }
         }
     }
 }
