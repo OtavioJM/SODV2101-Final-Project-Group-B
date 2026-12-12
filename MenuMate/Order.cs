@@ -14,6 +14,7 @@ namespace MenuMate
         public List<CartItem> Items { get; set; } = new List<CartItem>();
         public decimal Total { get; set; }                 // includes GST
         public DateTime ReadyTime { get; set; }            // estimated time the order will be ready
+        public string DisplayText => $"#{OrderNumber} · {Date} · {Status} · ${Total}";
 
         // Move one stage forward. Does nothing at "Picked up".
         public void MoveToNextStage()

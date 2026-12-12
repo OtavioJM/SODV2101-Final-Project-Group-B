@@ -93,7 +93,7 @@ namespace MenuMate
                 ItemCard itemCard = new ItemCard();
                 itemCard.ItemName = item.Name;
                 itemCard.ItemPrice = $"${item.Price}";
-                if(File.Exists(Path.Combine(AppContext.BaseDirectory, "images", item.Name + ".png")))
+                if (File.Exists(Path.Combine(AppContext.BaseDirectory, "images", item.Name + ".png")))
                 {
                     itemCard.Image = Image.FromFile(Path.Combine(AppContext.BaseDirectory, "images", item.Name + ".png"));
                 }
@@ -202,7 +202,37 @@ namespace MenuMate
 
         private void btnMyOrders_Click(object sender, EventArgs e)
         {
-            // TODO
+            if (pnlMyOrders.Visible == false)
+            {
+                flwPnlMenu.Visible = false;
+                pnlCategories.Visible = false;
+                pnlMyOrders.Visible = true;
+                btnMyOrders.Text = "Back to Menu";
+
+                try
+                {
+                    var userOrders = dataManager.LoadOrders()
+                    .Where(o => (o.CustomerName == currentUser.Username))
+                    .OrderBy(o => (o.Date))
+                    .ToList();
+
+                    lstBoxOrders.DataSource = null;
+                    lstBoxOrders.DataSource = userOrders;
+                    lstBoxOrders.DisplayMember = "DisplayText";
+                    lstBoxOrders.ValueMember = "OrderNumber";
+                }
+                catch (IOException ex)
+                {
+                    lblError.Text = "Couldn't load your orders. Please try again.";
+                }
+            }
+            else
+            {
+                flwPnlMenu.Visible = true;
+                pnlCategories.Visible = true;
+                pnlMyOrders.Visible = false;
+                btnMyOrders.Text = "My Orders";
+            }
         }
 
         private void btnDrinks_Click(object sender, EventArgs e)
@@ -239,6 +269,30 @@ namespace MenuMate
             btnDrinks.ForeColor = Color.Black;
             btnFood.BackColor = Color.White;
             btnFood.ForeColor = Color.Black;
+        }
+
+        private void lstBoxOrders_SelectedValueChanged(object sender, EventArgs e)
+        {
+            if (lstBoxOrders.SelectedValue != null)
+            {
+                btnOpenTracker.Enabled = true;
+            }
+            else
+            {
+                btnOpenTracker.Enabled = false;
+            }
+        }
+
+        private void btnOpenTracker_Click(object sender, EventArgs e)
+        {
+            TrackerForm tracker = new TrackerForm((int)lstBoxOrders.SelectedValue);
+            tracker.Show();
+        }
+
+        private void lstBoxOrders_MouseDoubleClick(object sender, MouseEventArgs e)
+        {
+            TrackerForm tracker = new TrackerForm((int)lstBoxOrders.SelectedValue);
+            tracker.Show();
         }
     }
 }

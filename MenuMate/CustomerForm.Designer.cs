@@ -52,9 +52,15 @@
             lblGST = new Label();
             lblSubtotalVal = new Label();
             lblSubtotal = new Label();
+            pnlMyOrders = new Panel();
+            btnOpenTracker = new Button();
+            lblError = new Label();
+            lblMyOrders = new Label();
+            lstBoxOrders = new ListBox();
             pnlHeader.SuspendLayout();
             pnlCategories.SuspendLayout();
             pnlYourOrder.SuspendLayout();
+            pnlMyOrders.SuspendLayout();
             SuspendLayout();
             // 
             // pnlHeader
@@ -145,6 +151,7 @@
             // 
             // btnDesserts
             // 
+            btnDesserts.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             btnDesserts.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDesserts.Location = new Point(68, 376);
             btnDesserts.Name = "btnDesserts";
@@ -156,6 +163,7 @@
             // 
             // btnFood
             // 
+            btnFood.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             btnFood.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnFood.Location = new Point(68, 208);
             btnFood.Name = "btnFood";
@@ -167,6 +175,7 @@
             // 
             // btnDrinks
             // 
+            btnDrinks.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             btnDrinks.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnDrinks.Location = new Point(68, 49);
             btnDrinks.Name = "btnDrinks";
@@ -181,9 +190,9 @@
             flwPnlMenu.AutoScroll = true;
             flwPnlMenu.Dock = DockStyle.Fill;
             flwPnlMenu.Font = new Font("Microsoft Sans Serif", 8.25F);
-            flwPnlMenu.Location = new Point(300, 50);
+            flwPnlMenu.Location = new Point(0, 50);
             flwPnlMenu.Name = "flwPnlMenu";
-            flwPnlMenu.Size = new Size(382, 553);
+            flwPnlMenu.Size = new Size(682, 553);
             flwPnlMenu.TabIndex = 4;
             // 
             // lblYourOrder
@@ -334,14 +343,72 @@
             lblSubtotal.TabIndex = 2;
             lblSubtotal.Text = "Subtotal:";
             // 
+            // pnlMyOrders
+            // 
+            pnlMyOrders.Controls.Add(btnOpenTracker);
+            pnlMyOrders.Controls.Add(lblError);
+            pnlMyOrders.Controls.Add(lblMyOrders);
+            pnlMyOrders.Controls.Add(lstBoxOrders);
+            pnlMyOrders.Location = new Point(0, 50);
+            pnlMyOrders.Name = "pnlMyOrders";
+            pnlMyOrders.Size = new Size(682, 553);
+            pnlMyOrders.TabIndex = 5;
+            pnlMyOrders.Visible = false;
+            // 
+            // btnOpenTracker
+            // 
+            btnOpenTracker.BackColor = Color.FromArgb(232, 131, 58);
+            btnOpenTracker.Enabled = false;
+            btnOpenTracker.FlatStyle = FlatStyle.Flat;
+            btnOpenTracker.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnOpenTracker.ForeColor = SystemColors.Control;
+            btnOpenTracker.Location = new Point(30, 509);
+            btnOpenTracker.Name = "btnOpenTracker";
+            btnOpenTracker.Size = new Size(624, 29);
+            btnOpenTracker.TabIndex = 3;
+            btnOpenTracker.Text = "Open Tracker";
+            btnOpenTracker.UseVisualStyleBackColor = false;
+            btnOpenTracker.Click += btnOpenTracker_Click;
+            // 
+            // lblError
+            // 
+            lblError.ForeColor = Color.Red;
+            lblError.Location = new Point(0, 49);
+            lblError.Name = "lblError";
+            lblError.Size = new Size(682, 25);
+            lblError.TabIndex = 2;
+            lblError.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblMyOrders
+            // 
+            lblMyOrders.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblMyOrders.Font = new Font("Segoe UI", 16.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblMyOrders.Location = new Point(0, 6);
+            lblMyOrders.Name = "lblMyOrders";
+            lblMyOrders.Size = new Size(682, 40);
+            lblMyOrders.TabIndex = 1;
+            lblMyOrders.Text = "My Orders";
+            lblMyOrders.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lstBoxOrders
+            // 
+            lstBoxOrders.FormattingEnabled = true;
+            lstBoxOrders.Location = new Point(30, 72);
+            lstBoxOrders.Name = "lstBoxOrders";
+            lstBoxOrders.Size = new Size(624, 424);
+            lstBoxOrders.TabIndex = 0;
+            lstBoxOrders.SelectedValueChanged += lstBoxOrders_SelectedValueChanged;
+            lstBoxOrders.MouseDoubleClick += lstBoxOrders_MouseDoubleClick;
+            // 
             // CustomerForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(250, 246, 239);
             ClientSize = new Size(982, 603);
-            Controls.Add(flwPnlMenu);
+            Controls.Add(pnlMyOrders);
             Controls.Add(pnlCategories);
+            Controls.Add(flwPnlMenu);
             Controls.Add(pnlYourOrder);
             Controls.Add(pnlHeader);
             MinimumSize = new Size(1000, 650);
@@ -354,6 +421,7 @@
             pnlCategories.ResumeLayout(false);
             pnlYourOrder.ResumeLayout(false);
             pnlYourOrder.PerformLayout();
+            pnlMyOrders.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -384,5 +452,10 @@
         private RadioButton rbDineIn;
         private Button btnCheckout;
         private Label lblNoItems;
+        private Panel pnlMyOrders;
+        private ListBox lstBoxOrders;
+        private Label lblMyOrders;
+        private Label lblError;
+        private Button btnOpenTracker;
     }
 }
