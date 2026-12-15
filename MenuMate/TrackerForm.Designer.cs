@@ -107,6 +107,7 @@
             // 
             // lblStatus
             // 
+            lblStatus.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             lblStatus.AutoSize = true;
             lblStatus.Font = new Font("Segoe UI", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStatus.Location = new Point(229, 98);
@@ -118,6 +119,7 @@
             // 
             // trackerBar
             // 
+            trackerBar.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             trackerBar.Location = new Point(95, 257);
             trackerBar.Name = "trackerBar";
             trackerBar.Size = new Size(555, 21);
@@ -125,6 +127,7 @@
             // 
             // lblReadyIn
             // 
+            lblReadyIn.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             lblReadyIn.AutoSize = true;
             lblReadyIn.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblReadyIn.ForeColor = Color.FromArgb(232, 131, 58);
@@ -136,6 +139,7 @@
             // 
             // trackerCirclePreparing
             // 
+            trackerCirclePreparing.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             trackerCirclePreparing.Location = new Point(214, 193);
             trackerCirclePreparing.Name = "trackerCirclePreparing";
             trackerCirclePreparing.Size = new Size(35, 35);
@@ -143,6 +147,7 @@
             // 
             // btnClose
             // 
+            btnClose.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnClose.BackColor = Color.White;
             btnClose.FlatStyle = FlatStyle.Flat;
             btnClose.ForeColor = Color.FromArgb(232, 131, 58);
@@ -156,6 +161,7 @@
             // 
             // trackerCircleReceived
             // 
+            trackerCircleReceived.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             trackerCircleReceived.Location = new Point(82, 193);
             trackerCircleReceived.Name = "trackerCircleReceived";
             trackerCircleReceived.Size = new Size(35, 35);
@@ -164,6 +170,7 @@
             // 
             // trackerCircleReady
             // 
+            trackerCircleReady.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             trackerCircleReady.Location = new Point(491, 193);
             trackerCircleReady.Name = "trackerCircleReady";
             trackerCircleReady.Size = new Size(35, 35);
@@ -171,6 +178,7 @@
             // 
             // trackerCirclePickedUp
             // 
+            trackerCirclePickedUp.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             trackerCirclePickedUp.Location = new Point(632, 193);
             trackerCirclePickedUp.Name = "trackerCirclePickedUp";
             trackerCirclePickedUp.Size = new Size(35, 35);
@@ -178,6 +186,7 @@
             // 
             // flwPnlReceipt
             // 
+            flwPnlReceipt.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             flwPnlReceipt.AutoScroll = true;
             flwPnlReceipt.BackColor = SystemColors.ControlLightLight;
             flwPnlReceipt.Controls.Add(lblReceipt);
@@ -198,6 +207,7 @@
             // 
             // lblLastUpdated
             // 
+            lblLastUpdated.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             lblLastUpdated.AutoSize = true;
             lblLastUpdated.BackColor = Color.Silver;
             lblLastUpdated.Location = new Point(565, 369);
@@ -208,6 +218,7 @@
             // 
             // lblStage1
             // 
+            lblStage1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             lblStage1.AutoSize = true;
             lblStage1.Location = new Point(66, 232);
             lblStage1.Name = "lblStage1";
@@ -217,6 +228,7 @@
             // 
             // lblStage2
             // 
+            lblStage2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             lblStage2.AutoSize = true;
             lblStage2.Location = new Point(196, 232);
             lblStage2.Name = "lblStage2";
@@ -226,6 +238,7 @@
             // 
             // lblStage3
             // 
+            lblStage3.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             lblStage3.AutoSize = true;
             lblStage3.Location = new Point(484, 232);
             lblStage3.Name = "lblStage3";
@@ -235,6 +248,7 @@
             // 
             // lblStage4
             // 
+            lblStage4.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             lblStage4.AutoSize = true;
             lblStage4.Location = new Point(614, 232);
             lblStage4.Name = "lblStage4";

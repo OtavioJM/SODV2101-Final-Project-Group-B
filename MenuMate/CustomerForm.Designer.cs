@@ -79,6 +79,7 @@
             // 
             // btnMyOrders
             // 
+            btnMyOrders.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnMyOrders.FlatStyle = FlatStyle.Flat;
             btnMyOrders.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnMyOrders.ForeColor = SystemColors.Control;
@@ -92,6 +93,7 @@
             // 
             // btnLogOut
             // 
+            btnLogOut.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnLogOut.FlatStyle = FlatStyle.Flat;
             btnLogOut.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnLogOut.ForeColor = SystemColors.Control;
@@ -190,9 +192,9 @@
             flwPnlMenu.AutoScroll = true;
             flwPnlMenu.Dock = DockStyle.Fill;
             flwPnlMenu.Font = new Font("Microsoft Sans Serif", 8.25F);
-            flwPnlMenu.Location = new Point(0, 50);
+            flwPnlMenu.Location = new Point(300, 50);
             flwPnlMenu.Name = "flwPnlMenu";
-            flwPnlMenu.Size = new Size(682, 553);
+            flwPnlMenu.Size = new Size(382, 553);
             flwPnlMenu.TabIndex = 4;
             // 
             // lblYourOrder
@@ -247,6 +249,7 @@
             // 
             // btnCheckout
             // 
+            btnCheckout.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             btnCheckout.BackColor = Color.FromArgb(232, 131, 58);
             btnCheckout.FlatStyle = FlatStyle.Flat;
             btnCheckout.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -261,6 +264,7 @@
             // 
             // rbTakeaway
             // 
+            rbTakeaway.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             rbTakeaway.AutoSize = true;
             rbTakeaway.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             rbTakeaway.Location = new Point(186, 489);
@@ -272,6 +276,7 @@
             // 
             // rbDineIn
             // 
+            rbDineIn.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             rbDineIn.AutoSize = true;
             rbDineIn.Checked = true;
             rbDineIn.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -285,6 +290,7 @@
             // 
             // lblTotalVal
             // 
+            lblTotalVal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblTotalVal.AutoSize = true;
             lblTotalVal.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             lblTotalVal.Location = new Point(82, 515);
@@ -295,6 +301,7 @@
             // 
             // lblTotal
             // 
+            lblTotal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblTotal.AutoSize = true;
             lblTotal.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
             lblTotal.Location = new Point(3, 515);
@@ -305,6 +312,7 @@
             // 
             // lblGSTVal
             // 
+            lblGSTVal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblGSTVal.AutoSize = true;
             lblGSTVal.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblGSTVal.Location = new Point(83, 492);
@@ -315,6 +323,7 @@
             // 
             // lblGST
             // 
+            lblGST.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblGST.AutoSize = true;
             lblGST.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblGST.Location = new Point(3, 492);
@@ -325,6 +334,7 @@
             // 
             // lblSubtotalVal
             // 
+            lblSubtotalVal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblSubtotalVal.AutoSize = true;
             lblSubtotalVal.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubtotalVal.Location = new Point(83, 469);
@@ -335,6 +345,7 @@
             // 
             // lblSubtotal
             // 
+            lblSubtotal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblSubtotal.AutoSize = true;
             lblSubtotal.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblSubtotal.Location = new Point(3, 469);
@@ -357,6 +368,7 @@
             // 
             // btnOpenTracker
             // 
+            btnOpenTracker.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             btnOpenTracker.BackColor = Color.FromArgb(232, 131, 58);
             btnOpenTracker.Enabled = false;
             btnOpenTracker.FlatStyle = FlatStyle.Flat;
@@ -392,6 +404,7 @@
             // 
             // lstBoxOrders
             // 
+            lstBoxOrders.Anchor = AnchorStyles.Left | AnchorStyles.Right;
             lstBoxOrders.FormattingEnabled = true;
             lstBoxOrders.Location = new Point(30, 72);
             lstBoxOrders.Name = "lstBoxOrders";
