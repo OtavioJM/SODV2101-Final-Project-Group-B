@@ -253,7 +253,7 @@
             btnCheckout.ForeColor = SystemColors.Control;
             btnCheckout.Location = new Point(186, 517);
             btnCheckout.Name = "btnCheckout";
-            btnCheckout.Size = new Size(102, 29);
+            btnCheckout.Size = new Size(102, 34);
             btnCheckout.TabIndex = 10;
             btnCheckout.Text = "Checkout";
             btnCheckout.UseVisualStyleBackColor = false;
