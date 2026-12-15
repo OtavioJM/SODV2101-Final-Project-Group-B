@@ -293,7 +293,7 @@
             lblTotalVal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblTotalVal.AutoSize = true;
             lblTotalVal.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold);
-            lblTotalVal.Location = new Point(82, 515);
+            lblTotalVal.Location = new Point(105, 515);
             lblTotalVal.Name = "lblTotalVal";
             lblTotalVal.Size = new Size(55, 23);
             lblTotalVal.TabIndex = 7;
@@ -315,7 +315,7 @@
             lblGSTVal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblGSTVal.AutoSize = true;
             lblGSTVal.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblGSTVal.Location = new Point(83, 492);
+            lblGSTVal.Location = new Point(105, 492);
             lblGSTVal.Name = "lblGSTVal";
             lblGSTVal.Size = new Size(50, 23);
             lblGSTVal.TabIndex = 5;
@@ -337,7 +337,7 @@
             lblSubtotalVal.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             lblSubtotalVal.AutoSize = true;
             lblSubtotalVal.Font = new Font("Segoe UI", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtotalVal.Location = new Point(83, 469);
+            lblSubtotalVal.Location = new Point(105, 469);
             lblSubtotalVal.Name = "lblSubtotalVal";
             lblSubtotalVal.Size = new Size(50, 23);
             lblSubtotalVal.TabIndex = 3;

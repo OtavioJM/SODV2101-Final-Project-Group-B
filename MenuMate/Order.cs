@@ -12,8 +12,11 @@ namespace MenuMate
         public string Type { get; set; } = "Dine-in";    // "Dine-in" or "Takeaway"
         public string Status { get; set; } = "Received";  // "Received", "Preparing", "Ready", "Picked up"
         public List<CartItem> Items { get; set; } = new List<CartItem>();
-        public decimal Total { get; set; }                 // includes GST
+        public decimal Total { get; set; }                 // includes tax
         public DateTime ReadyTime { get; set; }            // estimated time the order will be ready
+        // The tax this order was charged. Saved with the order, so it never changes afterwards.
+        public string TaxName { get; set; } = "GST";      // "GST" or "HST"
+        public decimal TaxRate { get; set; } = 0.05m;     // 0.13 means 13%
         public string DisplayText => $"#{OrderNumber} · {Date} · {Status} · ${Total}";
 
         // Move one stage forward. Does nothing at "Picked up".
@@ -53,13 +56,13 @@ namespace MenuMate
             return (int)Math.Ceiling(minutes);
         }
 
-        // Several lines: order number, date, type, each item like "2 x Latte   $9.00", subtotal, GST and total.
+        // Several lines: order number, date, type, each item like "2 x Latte   $9.00", subtotal, tax and total.
         public string GetReceiptText()
         {
             const int width = 32;
             string divider = new string('-', width);
 
-            // Subtotal = sum of item line totals; GST = Total - subtotal.
+            // Subtotal = sum of item line totals; tax (GST or HST) = Total - subtotal.
             decimal subtotal = 0;
             foreach (CartItem item in Items)
             {
@@ -80,7 +83,7 @@ namespace MenuMate
 
             sb.AppendLine(divider);
             sb.AppendLine(FormatLine("Subtotal", subtotal, width));
-            sb.AppendLine(FormatLine("GST (5%)", gst, width));
+            sb.AppendLine(FormatLine(TaxName + " (" + Province.FormatPercent(TaxRate) + ")", gst, width));
             sb.AppendLine(FormatLine("Total", Total, width));
 
             return sb.ToString();

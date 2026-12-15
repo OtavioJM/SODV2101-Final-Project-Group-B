@@ -50,6 +50,10 @@ namespace MenuMate
         private Label ordersCountLabel = new Label();
         private Label salesTotalLabel = new Label();
 
+        // Settings tab (tax by province)
+        private ComboBox provinceBox = new ComboBox();
+        private Label currentTaxLabel = new Label();
+
         public OwnerForm(User user)
         {
             InitializeComponent();
@@ -201,21 +205,28 @@ namespace MenuMate
             TabPage menuPage = NewPage("Menu Items");
             TabPage kitchenPage = NewPage("Kitchen Board");
             TabPage salesPage = NewPage("Sales");
+            TabPage settingsPage = NewPage("Settings");
 
             BuildMenuItemsTab(menuPage);
             BuildKitchenTab(kitchenPage);
             BuildSalesTab(salesPage);
+            BuildSettingsTab(settingsPage);
 
             tabs.TabPages.Add(menuPage);
             tabs.TabPages.Add(kitchenPage);
             tabs.TabPages.Add(salesPage);
+            tabs.TabPages.Add(settingsPage);
 
-            // Reload the sales numbers every time the Sales tab is opened.
+            // Reload the numbers every time the Sales or Settings tab is opened.
             tabs.SelectedIndexChanged += (s, e) =>
             {
                 if (tabs.SelectedTab == salesPage)
                 {
                     LoadSales();
+                }
+                else if (tabs.SelectedTab == settingsPage)
+                {
+                    LoadSettings();
                 }
             };
 
@@ -529,6 +540,110 @@ namespace MenuMate
             {
                 ShowWarning("Couldn't load sales. Please try again.");
             }
+        }
+
+        // =====================================================================
+        // Settings tab (tax by province)
+        // =====================================================================
+        private void BuildSettingsTab(TabPage page)
+        {
+            Panel card = new Panel
+            {
+                Dock = DockStyle.Top,
+                Height = 240,
+                BackColor = Color.White
+            };
+
+            Label title = new Label
+            {
+                Text = "Sales tax",
+                Font = new Font("Segoe UI", 14f, FontStyle.Bold),
+                ForeColor = Green,
+                AutoSize = true,
+                Location = new Point(24, 20)
+            };
+
+            Label help = new Label
+            {
+                Text = "Pick the province or territory where the café is. New orders use this tax.\n"
+                     + "Orders already placed keep the tax they were charged.",
+                Font = new Font("Segoe UI", 10f),
+                ForeColor = Muted,
+                AutoSize = true,
+                Location = new Point(24, 55)
+            };
+
+            Label provinceLabel = FieldLabel("Province or territory", 24, 112);
+
+            provinceBox.DropDownStyle = ComboBoxStyle.DropDownList;   // pick from the list only, no typing
+            provinceBox.Font = new Font("Segoe UI", 10f);
+            provinceBox.Location = new Point(24, 142);
+            provinceBox.Width = 320;
+            foreach (Province province in Province.All)
+            {
+                provinceBox.Items.Add(province);   // the list shows each province's ToString()
+            }
+
+            Button saveButton = MakeButton("Save", 360, 135, Orange, Color.White, Color.Empty, OrangeDark, true);
+            saveButton.Width = 160;
+            saveButton.Click += SaveSettings_Click;
+
+            currentTaxLabel.Text = "";
+            currentTaxLabel.Font = new Font("Segoe UI", 10f, FontStyle.Bold);
+            currentTaxLabel.ForeColor = DarkText;
+            currentTaxLabel.AutoSize = true;
+            currentTaxLabel.Location = new Point(24, 195);
+
+            card.Controls.AddRange(new Control[]
+            {
+                title, help, provinceLabel, provinceBox, saveButton, currentTaxLabel
+            });
+            page.Controls.Add(card);
+        }
+
+        // Reads settings.txt and selects the saved province in the dropdown.
+        private void LoadSettings()
+        {
+            try
+            {
+                Province current = dataManager.LoadProvince();
+                provinceBox.SelectedItem = current;
+                ShowCurrentTax(current);
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                ShowWarning("Couldn't load the settings. Please try again.");
+            }
+        }
+
+        // Saves the province Mike picked.
+        private void SaveSettings_Click(object? sender, EventArgs e)
+        {
+            if (provinceBox.SelectedItem is not Province chosen)
+            {
+                ShowWarning("Please pick a province or territory.");
+                return;
+            }
+
+            try
+            {
+                dataManager.SaveProvince(chosen);
+                ShowCurrentTax(chosen);
+                MessageBox.Show("Saved. New orders will use " + chosen.TaxName + " "
+                    + Province.FormatPercent(chosen.TaxRate) + ".",
+                    "MenuMate", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (IOException)
+            {
+                ShowWarning("Couldn't save the settings. Please try again.");
+            }
+        }
+
+        // Example: "Current tax: HST 13% (Ontario)"
+        private void ShowCurrentTax(Province province)
+        {
+            currentTaxLabel.Text = "Current tax: " + province.TaxName + " "
+                + Province.FormatPercent(province.TaxRate) + " (" + province.Name + ")";
         }
 
         // =====================================================================

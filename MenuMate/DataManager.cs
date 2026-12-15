@@ -110,6 +110,12 @@ namespace MenuMate
             {
                 File.WriteAllText(GetPath("orders.txt"), "");
             }
+
+            // Tax settings: the café's province (Alberta = 5% GST by default)
+            if (!File.Exists(GetPath("settings.txt")))
+            {
+                File.WriteAllText(GetPath("settings.txt"), "AB");
+            }
         }
 
         // users.txt line: Username|Password|Role
@@ -185,7 +191,7 @@ namespace MenuMate
             SaveLinesSafely("menu.txt", lines);
         }
 
-        // orders.txt line: OrderNumber|CustomerName|Date|Type|Status|Total|ReadyTime|Items
+        // orders.txt line: OrderNumber|CustomerName|Date|Type|Status|Total|ReadyTime|Items|TaxName|TaxRate
         // If the file is busy, the IOException goes up to the caller (no try/catch here on purpose).
         public List<Order> LoadOrders()
         {
@@ -194,12 +200,22 @@ namespace MenuMate
             foreach (string line in File.ReadAllLines(GetPath("orders.txt")))
             {
                 string[] parts = line.Split('|');
-                if (parts.Length != 8) continue;
+                // 8 fields = saved before the tax feature, 10 fields = with TaxName and TaxRate at the end
+                if (parts.Length != 8 && parts.Length != 10) continue;
 
                 if (!int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int number)) continue;
                 if (!DateTime.TryParseExact(parts[2], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime date)) continue;
                 if (!decimal.TryParse(parts[5], NumberStyles.Number, CultureInfo.InvariantCulture, out decimal total)) continue;
                 if (!DateTime.TryParseExact(parts[6], DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime readyTime)) continue;
+
+                // Orders saved before the tax feature were all 5% GST
+                string taxName = "GST";
+                decimal taxRate = 0.05m;
+                if (parts.Length == 10)
+                {
+                    taxName = parts[8];
+                    if (!decimal.TryParse(parts[9], NumberStyles.Number, CultureInfo.InvariantCulture, out taxRate)) continue;
+                }
 
                 orders.Add(new Order
                 {
@@ -210,7 +226,9 @@ namespace MenuMate
                     Status = parts[4],
                     Total = total,
                     ReadyTime = readyTime,
-                    Items = ParseItems(parts[7])
+                    Items = ParseItems(parts[7]),
+                    TaxName = taxName,
+                    TaxRate = taxRate
                 });
             }
 
@@ -232,7 +250,7 @@ namespace MenuMate
                         + cartItem.Quantity.ToString(CultureInfo.InvariantCulture));
                 }
 
-                // Then join all 8 fields with |
+                // Then join all 10 fields with |
                 lines.Add(string.Join("|",
                     order.OrderNumber.ToString(CultureInfo.InvariantCulture),
                     order.CustomerName,
@@ -241,7 +259,9 @@ namespace MenuMate
                     order.Status,
                     order.Total.ToString("0.00", CultureInfo.InvariantCulture),
                     order.ReadyTime.ToString(DateFormat, CultureInfo.InvariantCulture),
-                    string.Join(";", itemTexts)));
+                    string.Join(";", itemTexts),
+                    order.TaxName,
+                    order.TaxRate.ToString("0.#####", CultureInfo.InvariantCulture)));
             }
 
             SaveLinesSafely("orders.txt", lines);
@@ -261,6 +281,19 @@ namespace MenuMate
                 // The file is busy (the other window is saving). The caller skips this refresh.
                 return null;
             }
+        }
+
+        // settings.txt has one line: the province code, e.g. "AB" or "ON".
+        // If the file is busy, the IOException goes up to the caller.
+        public Province LoadProvince()
+        {
+            string code = File.ReadAllText(GetPath("settings.txt")).Trim();
+            return Province.Find(code);
+        }
+
+        public void SaveProvince(Province province)
+        {
+            SaveLinesSafely("settings.txt", new List<string> { province.Code });
         }
     }
 }

@@ -5,6 +5,10 @@ namespace MenuMate
     {
         public List<CartItem> Items { get; set; } = new List<CartItem>();
 
+        // The tax for this cart. The customer window sets these from the owner's settings.
+        public string TaxName { get; set; } = "GST";
+        public decimal TaxRate { get; set; } = 0.05m;
+
         // If an item with the same Name is already in the cart, add 1 to its Quantity; otherwise add it with Quantity 1.
         public void AddItem(MenuItem item) 
         {
@@ -69,15 +73,15 @@ namespace MenuMate
             return Subtotal;
         }
 
-        public decimal GetGST() 
+        public decimal GetTax()
         {
-            decimal GST = Math.Round(GetSubtotal() * 0.05m, 2);
-            return GST;
+            decimal Tax = Math.Round(GetSubtotal() * TaxRate, 2);
+            return Tax;
         }
 
-        public decimal GetTotal() 
+        public decimal GetTotal()
         {
-            decimal Total = GetSubtotal() + GetGST();
+            decimal Total = GetSubtotal() + GetTax();
             return Total;
         }
     }

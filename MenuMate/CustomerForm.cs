@@ -26,6 +26,7 @@ namespace MenuMate
         {
             lblGreet.Text = $"Hello, {currentUser.Username}";
             dataManager.LoadMenu();
+            ApplyTax();   // NEW: show the right tax label from the start
         }
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
@@ -58,9 +59,28 @@ namespace MenuMate
                 cartRow.btnAdd.Click += (sender, e) => btnAddSubtract_Click(sender, e, cartRow.ItemName, 1);
                 cartRow.btnSubtract.Click += (sender, e) => btnAddSubtract_Click(sender, e, cartRow.ItemName, -1);
             }
+            ApplyTax();   // NEW: use the latest tax before showing the totals
             lblSubtotalVal.Text = $"${CustomerCart.GetSubtotal()}";
-            lblGSTVal.Text = $"${CustomerCart.GetGST()}";
+            lblGSTVal.Text = $"${CustomerCart.GetTax()}";
             lblTotalVal.Text = $"${CustomerCart.GetTotal()}";
+        }
+
+        // Reads the owner's tax setting and applies it to the cart and the "GST (5%):" label.
+        // Returns false if settings.txt couldn't be read right now (the cart keeps its last tax).
+        private bool ApplyTax()
+        {
+            try
+            {
+                Province province = dataManager.LoadProvince();
+                CustomerCart.TaxName = province.TaxName;
+                CustomerCart.TaxRate = province.TaxRate;
+                lblGST.Text = province.TaxName + " (" + Province.FormatPercent(province.TaxRate) + "):";
+                return true;
+            }
+            catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+            {
+                return false;
+            }
         }
         private void btnAddSubtract_Click(object sender, EventArgs e, string ItemName, int Qty)
         {
@@ -131,6 +151,13 @@ namespace MenuMate
             else
             {
                 lblNoItems.Text = "";
+                // Use the latest tax the owner saved, in case it changed while the cart was open
+                if (!ApplyTax())
+                {
+                    MessageBox.Show("We couldn't place your order. Please try again.", "MenuMate", MessageBoxButtons.OK);
+                    return;
+                }
+                RefreshCart();   // update the totals on screen so they match the confirmation message
                 DialogResult result = MessageBox.Show($"Place your order? Your total is ${CustomerCart.GetTotal()}. Stop if you aren't ready.", "Finalize your order", MessageBoxButtons.YesNo);
                 if (result == DialogResult.No)
                 {
@@ -166,6 +193,8 @@ namespace MenuMate
                         order.ReadyTime = order.Date.AddMinutes(wait);
                         order.Items = new List<CartItem>(CustomerCart.Items);
                         order.Total = CustomerCart.GetTotal();
+                        order.TaxName = CustomerCart.TaxName;   // the order keeps this tax forever
+                        order.TaxRate = CustomerCart.TaxRate;
                         orders.Add(order);
                         try
                         {
